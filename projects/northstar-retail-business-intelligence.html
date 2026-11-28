@@ -1,0 +1,116 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Northstar Retail Business Intelligence | Chidera Lilian Amadike</title>
+    <meta name="description" content="A retail BI case study covering Power Query, dimensional modeling, DAX, PostgreSQL reconciliation, four Power BI report pages, RLS, and Service deployment.">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@500;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="../css/style.css">
+    <link rel="stylesheet" href="../css/northstar-case-study.css">
+</head>
+<body>
+    <header class="site-header"><div class="container navbar"><a href="../index.html" class="logo">CLA<span>.</span></a><a href="../index.html#projects" class="nav-cta">Back to Portfolio</a></div></header>
+    <main id="main-content">
+        <section class="section case-study-hero"><div class="container">
+            <p class="section-label">FEATURED CASE STUDY / RETAIL BUSINESS INTELLIGENCE</p>
+            <h1 class="case-study-title">Northstar Retail<br><span>Sales &amp; Customer Intelligence</span></h1>
+            <p class="case-study-intro">An end-to-end business intelligence solution that turns retail transactions into reconciled financial metrics, customer insights, and a connected four-page Power BI report.</p>
+            <div class="case-study-tags"><span>Power BI</span><span>Power Query</span><span>DAX</span><span>PostgreSQL</span><span>Excel</span><span>Power BI Service</span></div>
+            <div class="case-study-actions"><a href="https://github.com/deralili/northstar-retail-business-intelligence" target="_blank" rel="noopener noreferrer" class="btn btn-primary">View on GitHub ↗</a><a href="#overview" class="btn btn-secondary">Explore Case Study ↓</a></div>
+            <p class="project-period">Independent portfolio project · Synthetic Canadian retail data · January 2023–October 2026</p>
+        </div></section>
+        <section class="section case-overview" id="overview"><div class="container">
+            <p class="section-label">01 / PROJECT OVERVIEW</p>
+            <div class="case-overview-grid"><div class="case-overview-heading"><h2>A consistent view of <span>retail performance.</span></h2></div><div class="case-overview-copy">
+                <p class="overview-lead">Northstar Retail is a fictional Canadian retailer selling through online, store, and marketplace channels.</p>
+                <p>I developed the solution to help executive and commercial users understand revenue, profitability, customer concentration, and product performance. The work covers data preparation, dimensional modeling, business metric definitions, SQL reconciliation, DAX, report design, and deployment.</p>
+                <p>The Excel workbook feeds Power Query and the imported Power BI model. PostgreSQL provides a separate environment for analysis and validation. The report is distributed through a Power BI app, with a standard gateway supporting refresh from the local workbook.</p>
+            </div></div>
+            <div class="case-kpi-grid"><div class="case-kpi"><strong>$701.43K</strong><span>Net revenue</span></div><div class="case-kpi"><strong>$268.99K</strong><span>Gross profit</span></div><div class="case-kpi"><strong>1,731</strong><span>Completed orders</span></div><div class="case-kpi"><strong>38.35%</strong><span>Gross profit margin</span></div></div>
+            <p class="project-period">Headline results: January–October 2026, CAD. Revenue and profit include completed orders only. These figures describe synthetic data, not actual retailer results.</p>
+        </div></section>
+        <section class="section case-questions"><div class="container">
+            <p class="section-label">02 / BUSINESS QUESTIONS</p>
+            <div class="case-questions-heading"><div><h2>Questions that connect <span>sales to business decisions.</span></h2></div><div><p>Each report page serves a different part of the commercial decision-making process.</p></div></div>
+            <div class="case-question-list">
+                <article class="case-question-item"><span class="case-question-number">01</span><div><h3>How are revenue, profit, and channels performing?</h3><p>Track financial KPIs, completed-order volume, monthly revenue, and channel contribution.</p></div></article>
+                <article class="case-question-item"><span class="case-question-number">02</span><div><h3>Which customers purchase repeatedly and contribute the most revenue?</h3><p>Compare repeat purchasing, dynamic VIP concentration, top customers, provinces, and customer types.</p></div></article>
+                <article class="case-question-item"><span class="case-question-number">03</span><div><h3>Which products and categories drive sales and profit?</h3><p>Evaluate revenue alongside gross profit, units, product reach, and margin before proposing category priorities.</p></div></article>
+                <article class="case-question-item"><span class="case-question-number">04</span><div><h3>How does performance compare with the same period last year?</h3><p>Use matched YTD cutoffs and monthly growth calculations to avoid comparing ten months with a full prior year.</p></div></article>
+            </div>
+        </div></section>
+        <section class="section case-workflow"><div class="container">
+            <p class="section-label">03 / DATA, MODEL &amp; WORKFLOW</p>
+            <div class="case-workflow-heading"><div><h2>From transactional records to <span>a reusable semantic model.</span></h2></div><div><p>The solution keeps source preparation, financial validation, modeling, and report delivery connected through explicit business rules.</p></div></div>
+            <div class="case-dataset"><div class="case-dataset-copy"><span class="case-block-label">SOURCE DATA</span><h3>Four related Excel tables</h3><p>The workbook contains 1,200 customers, 240 products, 9,000 orders, and 22,431 order items: 32,871 source records across different grains. FactSales contains the 22,431 order lines, enriched with order attributes and product cost.</p></div><div class="case-dataset-details"><div><span>Fact Grain</span><strong>Order line</strong></div><div><span>Source Tables</span><strong>4</strong></div><div><span>DAX Measures</span><strong>25</strong></div></div></div>
+            <div class="workflow-list">
+                <article class="workflow-item"><span class="workflow-number">01</span><div><h3>Prepare the data with Power Query</h3><p>Standardize types, replace missing discounts with zero and missing provinces with Unknown, and merge order lines with order and product attributes. Intermediate staging queries have load disabled.</p></div></article>
+                <article class="workflow-item"><span class="workflow-number">02</span><div><h3>Build the fact-and-dimension model</h3><p>Connect FactSales to customer, product, channel, and date dimensions. Centralize calculations in a measures table and use a field parameter to switch the customer revenue breakdown.</p></div></article>
+                <article class="workflow-item"><span class="workflow-number">03</span><div><h3>Validate metrics with PostgreSQL</h3><p>Check row counts, keys, joins, missing values, and valid line inputs. Independently calculate financial totals and investigate differences before accepting the report figures.</p></div></article>
+                <article class="workflow-item"><span class="workflow-number">04</span><div><h3>Design and deploy the report</h3><p>Develop four pages with shared navigation and synchronized year slicers, configure regional security, assess visual performance, and publish the report and semantic model to Power BI Service.</p></div></article>
+            </div>
+            <div class="northstar-notes"><div class="case-image-frame"><a href="../assets/images/northstar-solution-architecture.webp" target="_blank" rel="noopener noreferrer" data-image-viewer data-image-title="Solution architecture" aria-label="Enlarge Solution architecture"><img src="../assets/images/northstar-solution-architecture.webp" alt="Northstar Retail architecture showing Excel source tables, Power Query, the star schema, four report pages, and Service delivery" width="1752" height="897" loading="lazy"></a></div><p class="case-image-caption">Solution architecture. Excel is the Power BI source; PostgreSQL is a parallel validation environment. Click any image to enlarge it, then use Close or Escape to return.</p></div>
+            <div class="northstar-notes"><div class="case-image-frame"><a href="../assets/images/northstar-data-model.webp" target="_blank" rel="noopener noreferrer" data-image-viewer data-image-title="Power BI semantic model" aria-label="Enlarge Power BI semantic model"><img src="../assets/images/northstar-data-model.webp" alt="Power BI model with FactSales, customer, product, date, and channel dimensions, UserAccess, measures, and a revenue field parameter" width="1317" height="643" loading="lazy"></a></div><p class="case-image-caption">Implemented model: customer, product, date, and channel dimensions filter FactSales. UserAccess supports the regional security rules.</p></div>
+        </div></section>
+        <section class="section case-retention"><div class="container">
+            <p class="section-label">04 / REVENUE RECONCILIATION</p>
+            <div class="case-retention-heading"><div><h2>Investigating a <span>$1,062.38 difference.</span></h2></div><div><p>A mismatch between SQL and Power BI became a test of the underlying business rules.</p></div></div>
+            <div class="case-overview-grid"><div class="case-overview-heading"><h2>The missing values changed <span>the financial total.</span></h2></div><div class="case-overview-copy">
+                <p class="overview-lead">The original SQL total was $3,187,556.97, while Power BI returned $3,188,619.35 across the full dataset.</p>
+                <p>Five completed-order lines had missing discounts. SQL arithmetic returned NULL for those line revenues, so SUM excluded them. Power Query had treated the missing discounts as zero.</p>
+                <p>Applying the same zero-discount rule with COALESCE reconciled SQL to $3,188,619.35. The DAX measure also includes COALESCE. This comparison uses the full January 2023–October 2026 dataset, rather than the 2026 dashboard filter.</p>
+            </div></div>
+            <pre class="reconciliation-sql"><code>SELECT SUM(i.quantity * i.unit_price *
+           (1 - COALESCE(i.discount_pct, 0))) AS net_revenue
+FROM orderitems i
+JOIN orders o ON o.order_id = i.order_id
+WHERE o.order_status = 'Completed';</code></pre>
+            <div class="retention-takeaway"><span class="case-block-label">ANALYTICAL TAKEAWAY</span><p>Reconciliation requires aligned definitions, filters, and missing-value rules. Matching the calculation is as important as matching the source records.</p></div>
+        </div></section>
+        <section class="section case-findings"><div class="container">
+            <p class="section-label">05 / SELECTED FINDINGS</p>
+            <div class="case-findings-heading"><div><h2>Customer concentration and growth <span>need context.</span></h2></div><div><p>These observations use the January–October 2026 filter. Recommendations are proposed actions, not measured business outcomes.</p></div></div>
+            <div class="finding-grid">
+                <article class="finding-card"><span class="finding-number">01</span><h3>A small customer segment generated a large revenue share.</h3><div class="finding-stats"><div><strong>184</strong><span>Dynamic VIP customers</span></div><div><strong>44.42%</strong><span>Share of selected-period revenue</span></div></div><p>VIPs represent the top 20% of purchasing customers by revenue, rounded up. This concentration supports evaluating targeted retention initiatives.</p></article>
+                <article class="finding-card"><span class="finding-number">02</span><h3>More than half of purchasing customers returned.</h3><div class="finding-stats"><div><strong>54.30%</strong><span>Repeat customer rate</span></div><div><strong>499 of 919</strong><span>Purchasing customers with repeat orders</span></div></div><p>A repeat customer has more than one completed order in the selected period. This measures repeat purchasing, rather than cohort retention.</p></article>
+                <article class="finding-card"><span class="finding-number">03</span><h3>Positive YTD growth masked uneven monthly results.</h3><div class="finding-stats"><div><strong>1.97%</strong><span>Comparable YTD revenue growth</span></div><div><strong>$13.58K</strong><span>Positive prior-year revenue variance</span></div></div><p>Revenue rose from $687.85K to $701.43K over equivalent periods. Weaker months warrant further investigation before drawing conclusions about sustained growth.</p></article>
+            </div>
+        </div></section>
+        <section class="section case-dashboard" id="dashboards"><div class="container">
+            <p class="section-label">06 / POWER BI https://github.com/deralili/northstar-retail-business-intelligenceRT</p>
+            <div class="dashboard-heading"><div><h2>Four connected views of <span>retail performance.</span></h2></div><div><p>The screenshots show the 2026 selection with data through October. Navigation, synchronized year slicers, and cross-filtering support exploration in the PBIX. Click a preview for a larger view without leaving this page.</p></div></div>
+            <div class="dashboard-showcase"><div class="dashboard-showcase-copy"><span class="case-block-label">EXECUTIVE OVERVIEW</span><h3>A high-level view of financial and channel performance.</h3><p>Revenue, gross profit, completed orders, and average order value provide a concise view of the selected year. The monthly line chart reveals fluctuations that aggregate growth can conceal.</p><p>Online generated $371.88K in 2026, ahead of store and marketplace sales. Any investment decision would also need channel-specific profitability and cost analysis.</p></div><div class="dashboard-showcase-visual"><div class="case-image-frame"><a href="../assets/images/northstar-executive-overview.webp" target="_blank" rel="noopener noreferrer" data-image-viewer data-image-title="Executive Overview" aria-label="Enlarge Executive Overview"><img src="../assets/images/northstar-executive-overview.webp" alt="Executive Overview showing $0.70M net revenue, $0.27M gross profit, 1,731 completed orders, $405.22 average order value, monthly revenue, and channels" width="1263" height="711" loading="lazy"></a></div></div></div>
+<div class="dashboard-showcase dashboard-showcase-reverse"><div class="dashboard-showcase-visual"><div class="case-image-frame"><a href="../assets/images/northstar-customer-intelligence.webp" target="_blank" rel="noopener noreferrer" data-image-viewer data-image-title="Customer Intelligence" aria-label="Enlarge Customer Intelligence"><img src="../assets/images/northstar-customer-intelligence.webp" alt="Customer Intelligence showing 919 purchasing customers, 54.30% repeat rate, 184 VIP customers, and 44.42% VIP revenue share" width="1264" height="714" loading="lazy"></a></div></div><div class="dashboard-showcase-copy"><span class="case-block-label">CUSTOMER INTELLIGENCE</span><h3>A deeper view of purchasing behavior and customer value.</h3><p>The page combines purchasing customers, repeat purchasing, VIP count, and VIP revenue share. A field parameter switches the revenue breakdown between province and customer type.</p><p>The Top 10 customer chart supports focused investigation. VIP membership is recalculated in the applicable report context; the original SQL segmentation exercise uses a separately documented full-history population.</p></div></div>
+<div class="dashboard-showcase"><div class="dashboard-showcase-copy"><span class="case-block-label">PRODUCT PERFORMANCE</span><h3>Revenue and profit together show category contribution.</h3><p>Category revenue is presented alongside gross profit, supported by products sold, units, overall margin, and a Top 10 product comparison. Category and year slicers support focused questions.</p><p>Office led 2026 category revenue at $134.05K. Across the selected period, 6,750 units were sold across all 240 products. These figures support investigation rather than demonstrating an implemented commercial improvement.</p></div><div class="dashboard-showcase-visual"><div class="case-image-frame"><a href="../assets/images/northstar-product-performance.webp" target="_blank" rel="noopener noreferrer" data-image-viewer data-image-title="Product Performance" aria-label="Enlarge Product Performance"><img src="../assets/images/northstar-product-performance.webp" alt="Product Performance with 240 products, 6,750 units, $268.99K gross profit, 38.35% margin, category revenue and profit, and top products" width="1261" height="706" loading="lazy"></a></div></div></div>
+<div class="dashboard-showcase dashboard-showcase-reverse"><div class="dashboard-showcase-visual"><div class="case-image-frame"><a href="../assets/images/northstar-sales-trends.webp" target="_blank" rel="noopener noreferrer" data-image-viewer data-image-title="Sales Trends" aria-label="Enlarge Sales Trends"><img src="../assets/images/northstar-sales-trends.webp" alt="Sales Trends comparing $701.43K YTD revenue with $687.85K prior-year YTD revenue, 1.97% growth, and $13.58K variance" width="1264" height="706" loading="lazy"></a></div></div><div class="dashboard-showcase-copy"><span class="case-block-label">SALES TRENDS</span><h3>Comparable periods make the growth story interpretable.</h3><p>YTD revenue is compared with the prior year through the equivalent date cutoff. Monthly year-over-year growth highlights stronger and weaker periods.</p><p>The January–October 2026 increase was 1.97%, or $13,584.48. The date logic prevents the incomplete final year from being compared against all twelve months of 2025.</p></div></div>
+        </div></section>
+        <section class="section case-workflow"><div class="container">
+            <p class="section-label">07 / SECURITY, PERFORMANCE &amp; DELIVERY</p>
+            <div class="case-workflow-heading"><div><h2>Delivering more than <span>the report canvas.</span></h2></div><div><p>The project includes model-level security, a recorded performance baseline, and documented Service deployment and refresh.</p></div></div>
+            <div class="workflow-list">
+                <article class="workflow-item"><span class="workflow-number">01</span><div><h3>Regional row-level security</h3><p>Static Ontario and Alberta roles and a dynamic Regional_Manager role use an identity-to-province mapping. Model-level role tests included an unmapped identity returning blank results.</p></div></article>
+                <article class="workflow-item"><span class="workflow-number">02</span><div><h3>A measured performance baseline</h3><p>A recorded Performance Analyzer test showed a slowest visual duration of 418 ms, including 78 ms of DAX execution. This is one observed baseline, not a percentage improvement or a production guarantee.</p></div></article>
+                <article class="workflow-item"><span class="workflow-number">03</span><div><h3>Gateway and scheduled refresh</h3><p>A standard on-premises gateway connects Service to the local Excel file. Manual and scheduled refresh were reported successful, with a daily 10 AM schedule. The gateway host must remain available.</p></div></article>
+                <article class="workflow-item"><span class="workflow-number">04</span><div><h3>Workspace and app delivery</h3><p>The report and semantic model were published to a workspace and distributed through a branded app. Navigation and interactions were tested by the project author; independent restricted-viewer access remains to be verified.</p></div></article>
+            </div>
+            <div class="retention-takeaway"><span class="case-block-label">CURRENT VALIDATION SCOPE</span><p>The published repository’s UserAccess mapping contains a British Columbia spelling mismatch that still needs correction and a region-by-region retest. The current mapping also assumes one row per province; extending it to multiple users per region requires reviewing that relationship design.</p></div>
+        </div></section>
+        <section class="section case-takeaway"><div class="container">
+            <p class="section-label">08 / PROJECT TAKEAWAY</p>
+            <div class="takeaway-heading"><h2>Reliable reporting depends on <span>consistent analytical rules.</span></h2></div>
+            <div class="takeaway-copy"><p>This project demonstrates ownership of a BI workflow from transactional source data to report delivery. The strongest example is the revenue investigation: tracing a discrepancy to five missing discounts and reconciling the result across SQL and Power BI.</p><p>The same approach carries into order-line modeling, distinct completed-order counts, dynamic customer segmentation, and matched YTD periods. Each visual rests on a definition that can be explained and checked.</p><p>The repository includes the source workbook, PBIX, SQL, DAX reference, and implementation notes. Local exploration requires updating the workbook path; Service refresh, permissions, and gateway credentials must be configured for the reader’s own environment.</p></div>
+            <div class="case-study-actions northstar-notes"><a href="https://github.com/deralili/northstar-retail-business-intelligence/tree/main/sql" target="_blank" rel="noopener noreferrer" class="btn btn-primary">Explore SQL Workflow ↗</a><a href="https://github.com/deralili/northstar-retail-business-intelligence/blob/main/power-bi/dax_measures.md" target="_blank" rel="noopener noreferrer" class="btn btn-secondary">Read DAX Measures ↗</a><a href="https://github.com/deralili/northstar-retail-business-intelligence/tree/main/power-bi" target="_blank" rel="noopener noreferrer" class="btn btn-secondary">Get Power BI Report ↗</a></div>
+        </div></section>
+    </main>
+    <dialog id="image-viewer" class="image-viewer" aria-labelledby="image-viewer-title">
+        <div class="image-viewer-header"><h2 id="image-viewer-title" data-viewer-title>Image preview</h2><a href="#" data-viewer-original target="_blank" rel="noopener noreferrer">Open original ↗</a><button type="button" class="image-viewer-close" data-viewer-close aria-label="Close image preview" autofocus>× Close</button></div>
+        <div class="image-viewer-media"><img data-viewer-image alt=""></div>
+    </dialog>
+    <footer class="site-footer"><div class="container footer-inner"><p class="footer-name">Chidera Lilian Amadike</p><p class="footer-copy">© 2026 Chidera Lilian Amadike. All rights reserved.</p><a href="#" class="back-to-top">Back to top ↑</a></div></footer>
+    <script src="../js/script.js"></script>
+    <script src="../js/image-viewer.js"></script>
+</body>
+</html>

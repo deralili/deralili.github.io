@@ -1,0 +1,92 @@
+/* Northstar additions reuse the portfolio's existing case study layout. */
+.project-period,
+.case-image-caption {
+    color: var(--text-muted);
+    font-size: 0.88rem;
+    line-height: 1.7;
+}
+.project-period { margin-top: 22px; }
+.case-image-caption { margin-top: 12px; }
+.case-image-frame a[data-image-viewer] { display: block; cursor: zoom-in; }
+.case-image-frame img { height: auto; }
+a[data-image-viewer]:focus-visible,
+.image-viewer button:focus-visible,
+.image-viewer a:focus-visible {
+    outline: 2px solid var(--accent-light);
+    outline-offset: 5px;
+}
+.reconciliation-sql {
+    overflow-x: auto;
+    margin-top: 28px;
+    padding: 24px;
+    border: 1px solid var(--border);
+    border-radius: 16px;
+    background: var(--bg-soft);
+    color: var(--text-soft);
+    font: 0.85rem/1.8 ui-monospace, SFMono-Regular, Consolas, monospace;
+}
+.reconciliation-sql code { white-space: pre; }
+.northstar-notes { margin-top: 32px; }
+body.image-viewer-open { overflow: hidden; }
+.image-viewer {
+    width: min(1500px, calc(100vw - 32px));
+    max-width: none;
+    max-height: calc(100dvh - 32px);
+    margin: auto;
+    padding: 0;
+    overflow: auto;
+    border: 1px solid rgba(255,255,255,0.22);
+    border-radius: 18px;
+    background: var(--bg-soft);
+    color: var(--text);
+    box-shadow: 0 25px 100px rgba(0,0,0,0.6);
+}
+.image-viewer::backdrop { background: rgba(0,0,0,0.85); }
+.image-viewer-header {
+    position: sticky;
+    top: 0;
+    z-index: 1;
+    display: flex;
+    align-items: center;
+    gap: 16px;
+    padding: 14px 18px;
+    background: var(--bg-soft);
+    border-bottom: 1px solid var(--border);
+}
+.image-viewer-header h2 {
+    flex: 1;
+    min-width: 0;
+    font: 700 1rem/1.4 "Manrope", sans-serif;
+}
+.image-viewer-header a { color: var(--accent-light); font-size: 0.82rem; }
+.image-viewer-close {
+    flex-shrink: 0;
+    min-width: 44px;
+    min-height: 44px;
+    padding: 8px 14px;
+    border: 1px solid var(--border);
+    border-radius: 999px;
+    background: rgba(255,255,255,0.06);
+    color: var(--text);
+    cursor: pointer;
+    font-size: 0.95rem;
+}
+.image-viewer-media { padding: 12px; }
+.image-viewer-media img {
+    display: block;
+    width: 100%;
+    max-height: calc(100dvh - 140px);
+    object-fit: contain;
+    margin: auto;
+}
+@media (max-width: 560px) {
+    .image-viewer { width: calc(100vw - 16px); max-height: calc(100dvh - 16px); }
+    .image-viewer-header { gap: 8px; padding: 10px; flex-wrap: wrap; }
+    .image-viewer-header h2 { flex-basis: calc(100% - 100px); font-size: 0.88rem; }
+    .image-viewer-header a { order: 3; }
+    .image-viewer-media { padding: 6px; }
+    .reconciliation-sql { padding: 16px; font-size: 0.75rem; }
+}
+@media (prefers-reduced-motion: reduce) {
+    html { scroll-behavior: auto; }
+}
